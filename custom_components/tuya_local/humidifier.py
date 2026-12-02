@@ -132,7 +132,7 @@ class TuyaLocalHumidifier(TuyaLocalEntity, HumidifierEntity):
     def target_humidity(self):
         """Return the currently set target humidity."""
         if self._humidity_dp is None:
-            raise NotImplementedError()
+            return None
         return self._humidity_dp.get_value(self._device)
 
     @property
@@ -165,7 +165,7 @@ class TuyaLocalHumidifier(TuyaLocalEntity, HumidifierEntity):
     def mode(self):
         """Return the current preset mode."""
         if self._mode_dp is None:
-            raise NotImplementedError()
+            return None
         return self._mode_dp.get_value(self._device)
 
     @property
